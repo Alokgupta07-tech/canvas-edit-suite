@@ -1,0 +1,179 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* VideoForge Editor - Professional Dark Theme Design System */
+
+@layer base {
+  :root {
+    /* Editor uses dark mode by default */
+    --background: 220 16% 8%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 14% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 14% 12%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 220 16% 8%;
+
+    --secondary: 220 14% 16%;
+    --secondary-foreground: 210 20% 92%;
+
+    --muted: 220 14% 18%;
+    --muted-foreground: 215 14% 55%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 220 16% 8%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 85% 97%;
+
+    --border: 220 14% 20%;
+    --input: 220 14% 16%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.375rem;
+
+    /* Editor-specific tokens */
+    --editor-surface: 220 16% 6%;
+    --editor-panel: 220 14% 10%;
+    --editor-panel-border: 220 14% 16%;
+    --editor-highlight: 199 89% 48%;
+    --editor-highlight-glow: 199 89% 48% / 0.3;
+    
+    --timeline-bg: 220 16% 5%;
+    --timeline-track: 220 14% 12%;
+    --timeline-track-hover: 220 14% 15%;
+    --timeline-ruler: 220 14% 14%;
+    --timeline-playhead: 0 72% 50%;
+    --timeline-video-clip: 199 89% 38%;
+    --timeline-video-clip-selected: 199 89% 50%;
+    --timeline-audio-clip: 142 71% 40%;
+    --timeline-audio-clip-selected: 142 71% 50%;
+    
+    --preview-bg: 0 0% 0%;
+    
+    --media-bin-item: 220 14% 14%;
+    --media-bin-item-hover: 220 14% 18%;
+    --media-bin-item-selected: 199 89% 48% / 0.2;
+
+    /* Sidebar */
+    --sidebar-background: 220 14% 10%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 220 16% 8%;
+    --sidebar-accent: 220 14% 16%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 220 14% 20%;
+    --sidebar-ring: 199 89% 48%;
+
+    /* Charts */
+    --chart-1: 199 89% 48%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 45 93% 47%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+
+    /* Fonts */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow: 0 2px 4px 0 hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 4px 8px -1px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 8px 16px -2px hsl(0 0% 0% / 0.5);
+    --shadow-xl: 0 16px 32px -4px hsl(0 0% 0% / 0.6);
+    
+    /* Editor glow effects */
+    --glow-primary: 0 0 12px hsl(199 89% 48% / 0.4);
+    --glow-playhead: 0 0 8px hsl(0 72% 50% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .editor-panel {
+    @apply bg-card border border-border rounded-md;
+  }
+  
+  .editor-surface {
+    background: hsl(var(--editor-surface));
+  }
+  
+  .timeline-track {
+    background: hsl(var(--timeline-track));
+  }
+  
+  .timeline-ruler {
+    background: hsl(var(--timeline-ruler));
+  }
+  
+  .clip-video {
+    background: linear-gradient(180deg, 
+      hsl(var(--timeline-video-clip)) 0%, 
+      hsl(199 89% 32%) 100%
+    );
+  }
+  
+  .clip-video.selected {
+    background: linear-gradient(180deg, 
+      hsl(var(--timeline-video-clip-selected)) 0%, 
+      hsl(199 89% 40%) 100%
+    );
+    box-shadow: var(--glow-primary);
+  }
+  
+  .clip-audio {
+    background: linear-gradient(180deg, 
+      hsl(var(--timeline-audio-clip)) 0%, 
+      hsl(142 71% 30%) 100%
+    );
+  }
+  
+  .clip-audio.selected {
+    background: linear-gradient(180deg, 
+      hsl(var(--timeline-audio-clip-selected)) 0%, 
+      hsl(142 71% 40%) 100%
+    );
+    box-shadow: 0 0 12px hsl(142 71% 45% / 0.4);
+  }
+  
+  .playhead-line {
+    background: hsl(var(--timeline-playhead));
+    box-shadow: var(--glow-playhead);
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: hsl(var(--editor-surface));
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
